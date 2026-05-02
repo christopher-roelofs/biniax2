@@ -848,34 +848,34 @@ BNX_BOOL gfxLoadResources()
 	BNX_BOOL bLoad = BNX_TRUE;
 
 	/* Load GUI related graphics data */
-	bLoad &= gfxLoadImage( "data/graphics/background0.png", &_Gfx.background[ cModeRealtime ]);
-	bLoad &= gfxLoadImage( "data/graphics/background1.png", &_Gfx.background[ cModeTurn ]);
-	bLoad &= gfxLoadImage( "data/graphics/background2.png", &_Gfx.background[ cModeMultiplayer ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "background0.png", &_Gfx.background[ cModeRealtime ]);
+	bLoad &= gfxLoadImage( cGfxAssetPath "background1.png", &_Gfx.background[ cModeTurn ]);
+	bLoad &= gfxLoadImage( cGfxAssetPath "background2.png", &_Gfx.background[ cModeMultiplayer ] );
 
-	bLoad &= gfxLoadImage( "data/graphics/window.png", &_Gfx.window_img );
-	bLoad &= gfxLoadImage( "data/graphics/splash.png", &_Gfx.splash );
-	bLoad &= gfxLoadImage( "data/graphics/logo.png", &_Gfx.logo );
-	bLoad &= gfxLoadImage( "data/graphics/help.png", &_Gfx.help );
-	bLoad &= gfxLoadImage( "data/graphics/font.png", &_Gfx.font );
-	bLoad &= gfxLoadImage( "data/graphics/roadmap.png", &_Gfx.roadmap );
+	bLoad &= gfxLoadImage( cGfxAssetPath "window.png", &_Gfx.window_img );
+	bLoad &= gfxLoadImage( cGfxAssetPath "splash.png", &_Gfx.splash );
+	bLoad &= gfxLoadImage( cGfxAssetPath "logo.png", &_Gfx.logo );
+	bLoad &= gfxLoadImage( cGfxAssetPath "help.png", &_Gfx.help );
+	bLoad &= gfxLoadImage( cGfxAssetPath "font.png", &_Gfx.font );
+	bLoad &= gfxLoadImage( cGfxAssetPath "roadmap.png", &_Gfx.roadmap );
 
 	// Loading Game Elements
-	bLoad &= gfxLoadImage( "data/graphics/element0.png", &_Gfx.elements[ 0 ] );
-	bLoad &= gfxLoadImage( "data/graphics/element1.png", &_Gfx.elements[ 1 ] );
-	bLoad &= gfxLoadImage( "data/graphics/element2.png", &_Gfx.elements[ 2 ] );
-	bLoad &= gfxLoadImage( "data/graphics/element3.png", &_Gfx.elements[ 3 ] );
-	bLoad &= gfxLoadImage( "data/graphics/elementB.png", &_Gfx.elements[ 4 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "element0.png", &_Gfx.elements[ 0 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "element1.png", &_Gfx.elements[ 1 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "element2.png", &_Gfx.elements[ 2 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "element3.png", &_Gfx.elements[ 3 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "elementB.png", &_Gfx.elements[ 4 ] );
 
-	bLoad &= gfxLoadImage( "data/graphics/movecount.png", &_Gfx.movecount );
-	bLoad &= gfxLoadImage( "data/graphics/keyboard.png", &_Gfx.keyboard );
-	bLoad &= gfxLoadImage( "data/graphics/cursor0.png", &_Gfx.cursors[ 0 ] );
-	bLoad &= gfxLoadImage( "data/graphics/cursor1.png", &_Gfx.cursors[ 1 ] );
-	bLoad &= gfxLoadImage( "data/graphics/marker0.png", &_Gfx.markers[ 0 ] );
-	bLoad &= gfxLoadImage( "data/graphics/marker1.png", &_Gfx.markers[ 1 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "movecount.png", &_Gfx.movecount );
+	bLoad &= gfxLoadImage( cGfxAssetPath "keyboard.png", &_Gfx.keyboard );
+	bLoad &= gfxLoadImage( cGfxAssetPath "cursor0.png", &_Gfx.cursors[ 0 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "cursor1.png", &_Gfx.cursors[ 1 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "marker0.png", &_Gfx.markers[ 0 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "marker1.png", &_Gfx.markers[ 1 ] );
 
-	bLoad &= gfxLoadImage( "data/graphics/particle0.png", &_Gfx.part[ 0 ] );
-	bLoad &= gfxLoadImage( "data/graphics/particle1.png", &_Gfx.part[ 1 ] );
-	bLoad &= gfxLoadImage( "data/graphics/particle2.png", &_Gfx.part[ 2 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "particle0.png", &_Gfx.part[ 0 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "particle1.png", &_Gfx.part[ 1 ] );
+	bLoad &= gfxLoadImage( cGfxAssetPath "particle2.png", &_Gfx.part[ 2 ] );
 
 	// Set alpha
 	SDL_SetSurfaceBlendMode( _Gfx.window_img, SDL_BLENDMODE_BLEND );

@@ -57,7 +57,11 @@ BNX_BOOL cfgInit()
 
 	_Cfg.sound = BNX_TRUE;
 	_Cfg.music = BNX_TRUE;
-	_Cfg.fullscreen = BNX_TRUE;
+#ifdef BNX_HANDHELD
+	_Cfg.fullscreen = BNX_TRUE;	/* Handhelds are always fullscreen. */
+#else
+	_Cfg.fullscreen = BNX_FALSE;	/* Desktop defaults to windowed. */
+#endif
 	_Cfg.touch = BNX_FALSE;
 	_Cfg.integerScale = BNX_TRUE;
 
