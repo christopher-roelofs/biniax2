@@ -1,0 +1,15 @@
+# Build artifacts
+biniax2
+*.o
+*.obj
+
+# Runtime / save files
+config.bnx2
+autosave.bnx2
+hof.bnx2
+
+# Editor / OS noise
+*.swp
+*~
+.DS_Store
+Thumbs.db
