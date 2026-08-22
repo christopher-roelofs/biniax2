@@ -1,5 +1,6 @@
 # Build artifacts
 biniax2
+biniax2-handheld
 *.o
 *.obj
 

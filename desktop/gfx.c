@@ -64,6 +64,7 @@ BNX_BOOL gfxInit()
 
 	if ( SDL_Init( SDL_INIT_VIDEO|SDL_INIT_TIMER|SDL_INIT_AUDIO|SDL_INIT_GAMECONTROLLER ) < 0 )
 	{
+		fprintf( stderr, "gfxInit: SDL_Init: %s\n", SDL_GetError() );
 		return BNX_FALSE;
 	}
 
@@ -77,6 +78,7 @@ BNX_BOOL gfxInit()
 		cGfxScreenX, cGfxScreenY, winFlags );
 	if ( _Gfx.window == 0 )
 	{
+		fprintf( stderr, "gfxInit: SDL_CreateWindow: %s\n", SDL_GetError() );
 		return BNX_FALSE;
 	}
 
@@ -92,6 +94,7 @@ BNX_BOOL gfxInit()
 		_Gfx.renderer = SDL_CreateRenderer( _Gfx.window, -1, SDL_RENDERER_SOFTWARE );
 		if ( _Gfx.renderer == 0 )
 		{
+			fprintf( stderr, "gfxInit: SDL_CreateRenderer: %s\n", SDL_GetError() );
 			return BNX_FALSE;
 		}
 	}
@@ -104,6 +107,7 @@ BNX_BOOL gfxInit()
 		32, SDL_PIXELFORMAT_ARGB8888 );
 	if ( _Gfx.screen == 0 )
 	{
+		fprintf( stderr, "gfxInit: SDL_CreateRGBSurfaceWithFormat: %s\n", SDL_GetError() );
 		return BNX_FALSE;
 	}
 
@@ -111,6 +115,7 @@ BNX_BOOL gfxInit()
 		SDL_TEXTUREACCESS_STREAMING, cGfxScreenX, cGfxScreenY );
 	if ( _Gfx.frame == 0 )
 	{
+		fprintf( stderr, "gfxInit: SDL_CreateTexture: %s\n", SDL_GetError() );
 		return BNX_FALSE;
 	}
 
@@ -791,6 +796,7 @@ BNX_BOOL gfxLoadImage( char *filename, SDL_Surface **img )
 	}
 	else
 	{
+		fprintf( stderr, "gfxLoadImage: %s: %s\n", filename, IMG_GetError() );
 		*img = 0;
 		return BNX_FALSE;
 	}
