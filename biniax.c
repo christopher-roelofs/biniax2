@@ -140,20 +140,20 @@ int main( int argc, char *argv[] )
 					}
 					break;
 				case cOptionNewRealtime:
+					Game.mode = cModeRealtime;	/* before initGame: initPlayer reads it */
 					initGame( &Game );
-					Game.mode = cModeRealtime;
 					loadHiScore( &Game );
 					enterState = cStateGame;
 					break;
 				case cOptionNewTurn:
+					Game.mode = cModeTurn;	/* before initGame: initPlayer reads it */
 					initGame( &Game );
-					Game.mode = cModeTurn;
 					loadHiScore( &Game );
 					enterState = cStateGame;
 					break;
 				case cOptionNewMultiplayer:
+					Game.mode = cModeMultiplayer;	/* before initGame: initPlayer reads it */
 					initGame( &Game );
-					Game.mode = cModeMultiplayer;
 					enterState = cStateGame;
 					break;
 				case cOptionHall:
@@ -288,6 +288,15 @@ void initPlayer( BNX_GAME *game )
 
 	game->player[ cPlayer2 ].x = cGridX - 1;
 	game->player[ cPlayer2 ].y = 0;
+
+	/* Upstream bug: player 2's flag was written into the grid in every mode,
+	   leaving an invisible, unpassable cell in the bottom-right corner of
+	   single-player games until the field scrolled it away. */
+	if ( game->mode != cModeMultiplayer )
+	{
+		return;
+	}
+
 	for ( i = cGridX-1; i >= 0; --i )
 	{
 		if ( game->grid[ i ][ nearLine ] != 0 )
