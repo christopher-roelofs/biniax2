@@ -129,6 +129,13 @@ void inpUpdate()
 		switch( event.type )
 		{
 			case SDL_KEYDOWN:
+				/* SDL 1.2 had key repeat off unless SDL_EnableKeyRepeat was
+				   called (the original never did); SDL2 always sends repeats.
+				   Drop them so a held key is one move, as in the original. */
+				if ( event.key.repeat != 0 )
+				{
+					break;
+				}
 				switch( event.key.keysym.sym )
 				{
 					case SDLK_SPACE :
